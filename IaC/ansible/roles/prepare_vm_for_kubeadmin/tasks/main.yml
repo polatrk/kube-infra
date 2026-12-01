@@ -1,0 +1,35 @@
+- name: Enable overlay module for layer fs and make it survivre reboot
+  community.general.modprobe:
+    name: overlay
+    state: present
+    persistent: present
+
+- name: Enable br_netfilter module to make traffic go thrught bridges and make it survivre reboot
+  community.general.modprobe:
+    name: br_netfilter
+    state: present
+    persistent: present
+
+- name: Activate ip forwarding passing throught bridges
+  ansible.posix.sysctl:
+    name: net.bridge.bridge-nf-call-iptables
+    value: '1'
+    sysctl_set: true
+    reload: true
+
+- name: Activate ip forwarding
+  ansible.posix.sysctl:
+    name: net.ipv4.ip_forward
+    value: '1'
+    sysctl_set: true
+    reload: true
+
+- name: Disable swap for current session
+  ansible.builtin.command: "swapoff -a"
+  changed_when: ansible_facts["swaptotal_mb"] > 0
+
+- name: Disable swap permanently, persist reboots
+  ansible.builtin.replace:
+    path: /etc/fstab
+    regexp: '^(\s*)([^#\n]+\s+)(\w+\s+)swap(\s+.*)$'
+    replace: '#\1\2\3swap\4'

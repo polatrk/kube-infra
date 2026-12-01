@@ -1,0 +1,31 @@
+- name: Install containerd # on installe direct pcq Amazon Linux a déjà containerd dans son repo
+  ansible.builtin.dnf:
+    name: containerd-2.2.7-1.amzn2023.0.1
+    update_cache: true
+
+- name: Create containerd config folder in case it's not present
+  ansible.builtin.file:
+    path: /etc/containerd
+    state: directory
+    owner: root
+    mode: '0755'
+
+- name: Put default containerd config into containerd config file
+  ansible.builtin.command:
+    cmd: "containerd config default | sudo tee /etc/containerd/config.toml"
+  register: setup_containerd_tee_config
+  failed_when: setup_containerd_tee_config.rc != 0
+  changed_when: true
+
+- name: Active systemd pilot
+  ansible.builtin.replace:
+    path: /etc/containerd/config.toml
+    regexp: '^[ \t]*SystemdCgroup[ \t]*=[ \t]*false[ \t]*$'
+    replace: 'SystemdCgroup = true'
+
+- name: Restart and enable containerd
+  ansible.builtin.systemd_service:
+    state: restarted
+    name: containerd
+    enabled: true
+

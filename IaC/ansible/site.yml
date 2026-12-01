@@ -1,4 +1,7 @@
+# From https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/kubeadm/
 - name: Setup kubernetes cluster
-  hosts: kube_master:kube_worker
+  hosts: kube_master
+  become: true
   roles:
-    - disable_swap
+    - prepare_vm_for_kubeadmin
+    - setup_containerd

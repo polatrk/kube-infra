@@ -60,7 +60,8 @@ resource "aws_vpc" "kube_vpc" {
   }
 }
 
-# on ajt un security group qui nous sert de fw qui sera appliqué sur toutes les vm mais ca sert seulement à node_0 pcq c la seule vm qui a une ip publique. Bizarre qu'Epitech on configuré comme ca
+# on ajt un security group qui nous sert de fw qui sera appliqué sur toutes les vm 
+# mais ca sert seulement à node_0 pcq c la seule vm qui a une ip publique. Bizarre qu'Epitech on configuré comme ca
 resource "aws_security_group" "kube_security_group" {
   name   = "kube_security_group"
   vpc_id = aws_vpc.kube_vpc.id
@@ -105,7 +106,7 @@ resource "aws_vpc_security_group_ingress_rule" "allow_tls" {
   depends_on = [aws_security_group.kube_security_group]
 }
 
-# on autorise à accéder au port 443 depuis n'importe quelle VMs qui fait partie du security group
+# on autorise tout depuis n'importe quelle VMs qui fait partie du security group
 resource "aws_vpc_security_group_ingress_rule" "allow_all_from_sg" {
   security_group_id            = aws_security_group.kube_security_group.id
   referenced_security_group_id = aws_security_group.kube_security_group.id

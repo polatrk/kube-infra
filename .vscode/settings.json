@@ -1,0 +1,18 @@
+{
+  // Interpréteur Python du venv pipx où ansible + les collections sont installés
+  "ansible.python.interpreterPath": "/home/polatrk/.local/share/pipx/venvs/ansible/bin/python",
+  "ansible.python.activationScript": "",
+
+  // Language server (complétion FQCN, hover, doc des modules)
+  "ansible.ansible.useFullyQualifiedCollectionNames": true,
+  "ansible.languageService.enabled": true,
+  "ansible.validation.enabled": true,
+  "ansible.validation.lint.enabled": true,
+  "ansible.validation.lint.path": "/home/polatrk/.local/bin/ansible-lint",
+
+  // Force le mode "Ansible" sur les YAML de IaC/ansible (sinon VS Code les voit comme du YAML simple)
+  "files.associations": {
+    "IaC/ansible/**/*.yml": "ansible",
+    "IaC/ansible/**/*.yaml": "ansible"
+  }
+}
