@@ -3,5 +3,6 @@
   hosts: kube_master
   become: true
   roles:
-    - prepare_vm_for_kubeadmin
-    - setup_containerd
+    # - kubeadm
+    # - containerd
+    - kubeadm

@@ -1,0 +1,14 @@
+- name: Add kubernetes repo
+  ansible.builtin.yum_repository:
+    name: kubernetes
+    description: kubernetes yum repo
+    baseurl: "https://pkgs.k8s.io/core:/stable:/v1.37/rpm/"
+    gpgcheck: true
+    gpgkey: "https://pkgs.k8s.io/core:/stable:/v1.37/rpm/repodata/repomd.xml.key"
+    exclude:
+      - kubelet
+      - kubeadm
+      - kubectl
+      - cri-tools
+      - kubernetes-cni
+    

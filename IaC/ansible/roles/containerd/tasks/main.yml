@@ -11,11 +11,11 @@
     mode: '0755'
 
 - name: Put default containerd config into containerd config file
-  ansible.builtin.command:
+  ansible.builtin.shell:
     cmd: "containerd config default | sudo tee /etc/containerd/config.toml"
   register: setup_containerd_tee_config
   failed_when: setup_containerd_tee_config.rc != 0
-  changed_when: true
+  changed_when: false
 
 - name: Active systemd pilot
   ansible.builtin.replace:

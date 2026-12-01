@@ -25,7 +25,7 @@
     reload: true
 
 - name: Disable swap for current session
-  ansible.builtin.command: "swapoff -a"
+  ansible.builtin.shell: "swapoff -a"
   changed_when: ansible_facts["swaptotal_mb"] > 0
 
 - name: Disable swap permanently, persist reboots
